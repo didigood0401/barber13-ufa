@@ -71,8 +71,9 @@
 <!-- HERO -->
 <section class="hero" id="hero">
   <div class="hero-bg" aria-hidden="true">
-    <svg class="hero-13" viewBox="0 0 600 420"><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle">13</text></svg>
-    <div class="hero-glow"></div>
+    <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i>
+    <div class="hero-grid"></div>
+    <div class="sparks" id="sparks"></div>
   </div>
   <div class="wrap hero-in">
     <div class="hero-text">
@@ -94,18 +95,33 @@
         <li><b>−13%</b><span>на первый визит</span></li>
       </ul>
     </div>
-    <div class="hero-visual reveal">
-      <div class="arch" id="heroSlides">
-        <img src="img/masters_barber_serg.jpg" alt="Барбер Сергей" class="on">
-        <img src="img/masters_barber_ilnar.jpg" alt="Барбер Ильнар">
-        <img src="img/masters_tattoo_elis.jpg" alt="Мастер перманентного макияжа Элис">
+    <div class="hero-art reveal" id="heroArt" aria-hidden="true">
+      <div class="ring r1"></div><div class="ring r2"></div>
+      <div class="orbit o1">
+        <span class="ic c-gold" style="--a:0deg"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span>
+        <span class="ic c-pink" style="--a:120deg"><svg viewBox="0 0 24 24"><path d="M12 2.5C8 8 6 11 6 14.5a6 6 0 0 0 12 0C18 11 16 8 12 2.5z"/></svg></span>
+        <span class="ic c-cyan" style="--a:240deg"><svg viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v6M8 12v6M11 12v6M14 12v6M17 12v6M20 12v4"/></svg></span>
       </div>
-      
+      <div class="orbit o2">
+        <span class="ic c-orange" style="--a:60deg"><svg viewBox="0 0 24 24"><path d="M4 17 15 6l3 3L7 20H4z"/><path d="m15 6 2.5-2.5 3 3L18 9"/></svg></span>
+        <span class="ic c-violet" style="--a:180deg"><svg viewBox="0 0 24 24"><path d="M3 18h18L19 8l-4.5 4L12 5l-2.5 7L5 8z"/></svg></span>
+        <span class="ic c-gold" style="--a:300deg"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span>
+      </div>
+      <svg class="big13" viewBox="0 0 200 170">
+        <defs>
+          <linearGradient id="g13" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".45" stop-color="#f5c518"/><stop offset=".75" stop-color="#ff8a00"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient>
+          <linearGradient id="gShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="c13"><path d="M12 42 44 12h24v146H38V56L12 70Z M86 12h86l16 16v38l-12 14 12 14v48l-16 16H86v-30h68v-26h-40V69h40V42H86Z"/></clipPath>
+        </defs>
+        <g class="b13-depth"><path d="M12 42 44 12h24v146H38V56L12 70Z M86 12h86l16 16v38l-12 14 12 14v48l-16 16H86v-30h68v-26h-40V69h40V42H86Z" transform="translate(7 8)"/></g>
+        <path class="b13-fill" d="M12 42 44 12h24v146H38V56L12 70Z M86 12h86l16 16v38l-12 14 12 14v48l-16 16H86v-30h68v-26h-40V69h40V42H86Z"/>
+        <g clip-path="url(#c13)"><rect class="b13-shine" x="-120" y="0" width="80" height="170" fill="url(#gShine)"/></g>
+        <path class="b13-line" d="M12 42 44 12h24v146H38V56L12 70Z M86 12h86l16 16v38l-12 14 12 14v48l-16 16H86v-30h68v-26h-40V69h40V42H86Z"/>
+      </svg>
       <div class="hero-badge">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">13 BY TIMATI · BARBERSHOP · TATTOO · </textPath></text></svg>
-        <img src="img/logo.png" alt="">
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">УФА · КОММУНИСТИЧЕСКАЯ, 54 · </textPath></text></svg>
+        <span>−13%</span>
       </div>
-      <div class="hero-caption" id="heroCap"><span>Сергей</span> барбер</div>
     </div>
   </div>
   <a href="#about" class="scroll-hint" data-nav aria-label="Листать вниз"><i></i></a>
@@ -118,6 +134,38 @@
     <span>Стрижём — головы и бороды</span><b>✦</b><span>Креативно или академически правильно</span><b>✦</b><span>Бреем — опасно и безопасно</span><b>✦</b><span>Бьём тату любой сложности</span><b>✦</b><span>Удаляем тату — качественно и быстро</span><b>✦</b>
   </div>
 </div>
+
+<!-- ЧТО МЫ ДЕЛАЕМ -->
+<section class="sec what" id="what">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Что мы делаем</p>
+      <h2>Стрижём. Бреем. <span class="gold">Бьём тату.</span></h2>
+    </div>
+    <div class="what-grid">
+      <a class="wcard reveal" href="#services" data-tabgo="hair" style="--w1:#f5c518;--w2:#ff8a00">
+        <span class="w-ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span>
+        <b>Стрижём</b><p>Головы и бороды. Креативно или академически правильно.</p>
+        <span class="w-price">от 1 100 ₽</span><span class="w-go">→</span>
+      </a>
+      <a class="wcard reveal" href="#services" data-tabgo="beard" style="--w1:#ff8a00;--w2:#ff3d5a">
+        <span class="w-ic"><svg viewBox="0 0 24 24"><path d="M4 17 15 6l3 3L7 20H4z"/><path d="m15 6 2.5-2.5 3 3L18 9"/></svg></span>
+        <b>Бреем</b><p>Опасно и безопасно. Королевское бритьё и моделирование бороды.</p>
+        <span class="w-price">от 1 000 ₽</span><span class="w-go">→</span>
+      </a>
+      <a class="wcard reveal" href="#tattoo" style="--w1:#ff3d7f;--w2:#8b5cf6">
+        <span class="w-ic"><svg viewBox="0 0 24 24"><path d="M12 2.5C8 8 6 11 6 14.5a6 6 0 0 0 12 0C18 11 16 8 12 2.5z"/></svg></span>
+        <b>Бьём тату</b><p>Любой сложности и стилей. Сотрудничаем с лучшими мастерами.</p>
+        <span class="w-price">от 3 000 ₽ / час</span><span class="w-go">→</span>
+      </a>
+      <a class="wcard reveal" href="#tattoo" style="--w1:#22d3ee;--w2:#6366f1">
+        <span class="w-ic"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span>
+        <b>Удаляем тату</b><p>Качественно и быстро. Консультация — бесплатно.</p>
+        <span class="w-price">консультация 0 ₽</span><span class="w-go">→</span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <!-- О НАС -->
 <section class="sec about" id="about">

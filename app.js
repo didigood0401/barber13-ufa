@@ -99,6 +99,7 @@
     var h = a.getAttribute('href');
     if (h.length < 2) return;
     e.preventDefault();
+    if (a.dataset.tabgo) { var tb = $('#svcTabs [data-tab="' + a.dataset.tabgo + '"]'); if (tb) tb.click(); }
     var wasOpen = menu.classList.contains('open');
     closeMenu();
     setTimeout(function () { goTo(h); }, wasOpen ? 380 : 0);
@@ -184,18 +185,18 @@
     });
   }
 
-  /* ---------- hero: смена фото ---------- */
-  var slides = $$('#heroSlides img'), cap = $('#heroCap'), si = 0;
-  var caps = [['Сергей', 'барбер'], ['Ильнар', 'барбер'], ['Элис', 'перманентный макияж']];
-  if (!STATIC) setInterval(function () {
-    if (document.hidden) return;
-    slides[si].classList.remove('on');
-    si = (si + 1) % slides.length;
-    slides[si].classList.add('on');
-    cap.style.opacity = 0;
-    setTimeout(function () { cap.innerHTML = '<span>' + caps[si][0] + '</span> ' + caps[si][1]; cap.style.opacity = 1; }, 400);
-  }, 4200);
-  cap.style.transition = 'opacity .4s';
+  /* ---------- hero: цветные искры ---------- */
+  var sp = $('#sparks');
+  if (sp && !reduce) {
+    var cols = ['#f5c518', '#ff8a00', '#ff3d7f', '#a78bfa', '#22d3ee'], sh = '', n = innerWidth < 640 ? 14 : 28;
+    for (var k = 0; k < n; k++) {
+      var sz = (2 + Math.random() * 3).toFixed(1);
+      sh += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + sz + 'px;height:' + sz + 'px;--c:' + cols[k % 5] +
+        ';--dx:' + Math.round(Math.random() * 140 - 70) + 'px;animation-duration:' + (9 + Math.random() * 10).toFixed(1) +
+        's;animation-delay:-' + (Math.random() * 16).toFixed(1) + 's"></i>';
+    }
+    sp.innerHTML = sh;
+  }
 
   /* ---------- услуги ---------- */
   var tabs = $$('#svcTabs button'), ink = $('.tabs-ink'), list = $('#priceList');
@@ -212,7 +213,8 @@
     b.addEventListener('click', function () {
       tabs.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
       moveInk(b); renderPrices(b.dataset.tab);
-      b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      var tw = b.parentNode;
+      if (tw.scrollWidth > tw.clientWidth) tw.scrollTo({ left: b.offsetLeft - tw.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
     });
   });
   renderPrices('hair');
@@ -389,7 +391,7 @@
     });
 
     /* лёгкий параллакс hero */
-    var vis = $('.hero-visual'), big13 = $('.hero-13');
+    var vis = $('#heroArt'), big13 = $('.hero-grid');
     window.addEventListener('mousemove', function (e) {
       if (window.pageYOffset > innerHeight) return;
       var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
