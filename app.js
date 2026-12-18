@@ -1,4 +1,4 @@
-/* 13 by Timati · Уфа — логика демо */
+/* 13 by Timati · Уфа, логика демо */
 (function () {
   'use strict';
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -36,19 +36,19 @@
   };
   var MASTERS = [
     { n: 'Сергей', g: 'barber', role: 'Барбер', img: 'img/masters_barber_serg.jpg', tag: 'Микс стилей',
-      d: 'Ранее работал в сети 13 в Казахстане. Отлично разбирается в разных стилях, умеет миксовать. Если ты уже давно не можешь определиться со своим образом либо хочешь попробовать что-то новое без риска для своего имиджа — смело к этому мастеру!',
+      d: 'Ранее работал в сети 13 в Казахстане. Отлично разбирается в разных стилях, умеет миксовать. Если ты уже давно не можешь определиться со своим образом либо хочешь попробовать что-то новое без риска для своего имиджа, смело к этому мастеру!',
       url: 'https://n268165.yclients.com/company:260938/idx:0/master' },
     { n: 'Ильнар', g: 'barber', role: 'Барбер', img: 'img/masters_barber_ilnar.jpg', tag: 'Хим. завивка · окрашивание · текстура',
-      d: 'Всем салют, меня зовут Ильнар. В стрижках уже более 5 лет, к работе подхожу с творчеством и профессионализмом. Люблю своё дело за многогранность. Химзавивки, окрашивание, удлинённые дизайны и текстурные стрижки — это всё про меня. Хочешь подобрать грамотный стиль — тогда тебе ко мне!',
+      d: 'Всем салют, меня зовут Ильнар. В стрижках уже более 5 лет, к работе подхожу с творчеством и профессионализмом. Люблю своё дело за многогранность. Химзавивки, окрашивание, удлинённые дизайны и текстурные стрижки, это всё про меня. Хочешь подобрать грамотный стиль, тогда тебе ко мне!',
       url: 'https://b268165.yclients.com/company/260938/select-services?o=m2521523' },
     { n: 'Альберт', g: 'barber', role: 'Барбер', img: 'img/masters_barber_albert.jpg', tag: 'Современная классика',
-      d: 'Это Альберт! Ты точно попал по адресу, если твой стиль — современная классика!',
+      d: 'Это Альберт! Ты точно попал по адресу, если твой стиль, современная классика!',
       url: 'https://w276708.yclients.com/' },
     { n: 'Денис', g: 'barber', role: 'Барбер', img: 'img/masters_barber_denis.jpg', tag: 'Тренды и укладки',
       d: 'Всегда следит за новыми, интересными и актуальными новостями в мире барберинга, поможет подобрать стрижку, которая лучше всего тебе подойдёт, и покажет, как сделать уникальную и трендовую укладку.',
       url: 'https://w299808.yclients.com/' },
     { n: 'Элис', g: 'pm', role: 'Перманентный макияж', img: 'img/masters_tattoo_elis.jpg', tag: 'Мастер перманентного макияжа',
-      d: 'Мастер по перманентному макияжу. Запишитесь на бесплатную консультацию — подберём форму и оттенок.',
+      d: 'Мастер по перманентному макияжу. Запишитесь на бесплатную консультацию, подберём форму и оттенок.',
       url: 'https://b268165.yclients.com/company/260938/select-services?o=m2593949' }
   ];
   var fmt = function (n) { return n.toLocaleString('ru-RU').replace(/ /g, ' '); };
@@ -205,7 +205,7 @@
     list.innerHTML = SERVICES[key].map(function (s, i) {
       var price = s[1] === 0 ? 'бесплатно' : (s[2] ? '<small>от</small>' : '') + fmt(s[1]) + ' ₽';
       return '<button class="p-row" style="animation-delay:' + (STATIC ? 0 : i * 0.05) + 's" data-book data-svc="' +
-        s[0] + ' — ' + price.replace(/<[^>]+>/g, '') .replace('от', 'от ') + '"><span class="p-name">' + s[0] + '</span><span class="p-dots"></span><span class="p-price">' +
+        s[0] + ': ' + price.replace(/<[^>]+>/g, '') .replace('от', 'от ') + '"><span class="p-name">' + s[0] + '</span><span class="p-dots"></span><span class="p-price">' +
         price + '</span><span class="p-go">' + ARROW + '</span></button>';
     }).join('');
   }
@@ -351,6 +351,35 @@
     this.reset(); rating = 0; paint(0);
     toast('Спасибо! Отзыв отправлен');
   });
+
+  /* ---------- форма обратной связи (кнопка с ножницами) ---------- */
+  var fb = $('#fb'), fbForm = $('#fbForm');
+  $('#fbSvc').innerHTML = '<option value="">Пока не знаю</option>' + [['hair', 'Стрижки'], ['beard', 'Борода и бритьё'], ['care', 'Уход'], ['ink', 'Тату и перманент']].map(function (g) {
+    return '<optgroup label="' + g[1] + '">' + SERVICES[g[0]].map(function (s) { return '<option>' + s[0] + '</option>'; }).join('') + '</optgroup>';
+  }).join('');
+  $('#fbMaster').innerHTML = '<option value="">Любой мастер</option>' + MASTERS.map(function (m) { return '<option>' + m.n + ' (' + m.role.toLowerCase() + ')</option>'; }).join('');
+  function openFb() {
+    $('#fbMain').hidden = false; $('#fbOk').hidden = true;
+    openLayer(fb);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fb]'); if (!b) return;
+    e.preventDefault(); closeMenu(); openFb();
+  });
+  fbForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = fbForm, digits = f.phone.value.replace(/\D/g, '');
+    if (f.name.value.trim().length < 2) { bad(f.name); toast('Укажите имя'); return; }
+    if (digits.length < 10) { bad(f.phone); toast('Проверьте номер телефона'); return; }
+    var via = fbForm.querySelector('input[name="via"]:checked').value;
+    $('#fbOkTxt').textContent = f.name.value.trim() + ', спасибо! Администратор свяжется с вами (' + via.toLowerCase() + ') в ближайшее время и подберёт удобное время.';
+    $('#fbMain').hidden = true; $('#fbOk').hidden = false;
+    f.reset();
+  });
+  /* кнопка: появляется после загрузки, ножницы «щёлкают» раз в несколько секунд */
+  var fab = $('#fab');
+  setTimeout(function () { fab.classList.add('on'); }, STATIC ? 0 : 1800);
+  if (!STATIC && !reduce) setInterval(function () { fab.classList.add('snip'); setTimeout(function () { fab.classList.remove('snip'); }, 1300); }, 6000);
 
   /* ---------- контакты ---------- */
   (function () {
